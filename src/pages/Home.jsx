@@ -4,6 +4,7 @@ import { company, businessAreas } from '../data/site'
 import { works } from '../data/works'
 import { videos } from '../data/videos'
 import { upcomingProject } from '../data/projects'
+import ProjectCard from '../components/ProjectCard'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 // Hero slides
@@ -37,7 +38,7 @@ function Hero() {
   }, [])
 
   return (
-    <section className="relative h-[70vh] min-h-[460px] max-h-[720px] overflow-hidden">
+    <section className="relative h-[60vh] min-h-[400px] max-h-[600px] overflow-hidden md:min-h-[440px] lg:min-h-[480px] xl:min-h-[540px]">
       {slides.map((s, i) => (
         <div
           key={i}
@@ -135,28 +136,7 @@ function UpcomingProject() {
           </Link>
         </div>
 
-        <div className="card-base overflow-hidden md:flex" data-reveal>
-          <div className="relative aspect-[4/3] md:w-1/2">
-            {p.image && (
-              <img src={p.image} alt={p.title} className="absolute inset-0 h-full w-full object-cover" />
-            )}
-          </div>
-          <div className="flex flex-col justify-center gap-4 p-8 md:w-1/2 md:p-12">
-            {p.period && (
-              <p className="text-xs font-semibold tracking-widest text-neutral-400 dark:text-dark-muted uppercase">
-                {p.period}
-              </p>
-            )}
-            <h3 className="text-3xl font-black leading-tight text-neutral-900 dark:text-okrr-cloud md:text-4xl">
-              {p.title}
-            </h3>
-            {p.subtitle && <p className="text-base text-neutral-500 dark:text-dark-muted">{p.subtitle}</p>}
-            {p.venue && <p className="text-sm text-neutral-500 dark:text-dark-muted">{p.venue}</p>}
-            {p.description && (
-              <p className="text-sm leading-7 text-neutral-600 dark:text-dark-muted">{p.description}</p>
-            )}
-          </div>
-        </div>
+        <ProjectCard project={p} reveal />
       </div>
     </section>
   )
